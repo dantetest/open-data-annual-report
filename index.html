@@ -1,88 +1,315 @@
 ---
 layout: default
-title: City of Chicago Open Data Annual Report 2013
+title: 四川步络骞科技有限公司｜AI定制服务
 ---
 
-<div id="loading">
-  <!-- <img src="img/Chicago_city_seal.png" /> -->
-  <h1>Open Data</h1> 
-  <p>Annual Report</p>
-  <h1>2013</h1>
-</div>
+<style>
+  :root {
+    --bg: #0b1020;
+    --bg-soft: #121a33;
+    --card: rgba(18, 26, 51, 0.72);
+    --text: #eaf0ff;
+    --muted: #a9b6da;
+    --primary: #5ba6ff;
+    --accent: #6cf2d4;
+    --border: rgba(255, 255, 255, 0.12);
+  }
 
-<div class="navbar navbar-inverse navbar-fixed-top">
-  <div class="navbar-inner">
-    <div class="container">
-      <!-- <a class="brand" href="#"><img class="cfalogo" src="img/Chicago-muni-flag.png"> -->
-      <!-- Everything you want hidden at 940px or less, place within here -->
-      <!-- .btn-navbar is used as the toggle for collapsed navbar content -->
-      <a class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-        <span class="icon-bar"></span>
-      </a>
-      <div class="nav-collapse collapse">
-        <!-- .nav, .navbar-search, .navbar-form, etc -->
-        <ul class="nav">
-          <li class="navexecutiveorder"><a href="#">Executive Order</a></li>
-          <li class="navopendata"><a href="#">Open Data</a></li>
-	  <li class="navportalstats"><a href="#">Data Portal</a></li>
-          <li class="navinitiatives"><a href="#">Key Initiatives</a></li>
-          <li class="navdatasets"><a href="#">Upcoming Datasets</a></li>
-          <li class="navletter"><a href="#">Open Letter</a></li>
-        </ul> <!-- nav -->
-      </div> <!-- collapse -->
-    </div> <!-- container -->
-  </div> <!-- navbar-inner -->
-</div> <!-- navbar -->
+  body {
+    background: radial-gradient(circle at 20% 10%, #1a2c64 0, var(--bg) 45%), var(--bg);
+    color: var(--text);
+    text-shadow: none;
+  }
 
+  .site-wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 24px;
+  }
 
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+  }
 
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
 
+  .brand img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+  }
 
-{% for p in site.posts %}
+  .brand strong {
+    font-size: 20px;
+  }
 
-{% if p.url != "/index.html" %}
-<div class="pagebg {{ p.pagetype }} {{ p.image }}" style="background-color:#{{ p.bgcolor }};" >
-</div>
-{% endif %}
-{% endfor %}  
+  .brand p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
 
+  .hero {
+    padding: 92px 0 72px;
+  }
 
-<div id="page">
-  <div class="sidebar">
+  .hero h1 {
+    font-size: clamp(34px, 5vw, 58px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: .5px;
+  }
 
-    {% for p in site.posts %}
+  .hero p {
+    color: var(--muted);
+    font-size: 19px;
+    max-width: 720px;
+    line-height: 1.8;
+  }
 
-    <div class="sidebartitle" >
+  .hero .cta {
+    margin-top: 28px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
 
-      <h1>2013</h1>
-      {% if p.title != "stats" %}
-      <h2>{{ p.title }}</h2>
+  .btn-solid,
+  .btn-outline {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 700;
+    border: 1px solid transparent;
+  }
 
-      {% endif %}
+  .btn-solid {
+    background: linear-gradient(90deg, var(--primary), #78b8ff);
+    color: #071229;
+  }
+
+  .btn-outline {
+    border-color: var(--border);
+    color: var(--text);
+  }
+
+  .section-title {
+    font-size: 32px;
+    margin: 8px 0 22px;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    margin: 0 0 32px;
+    max-width: 760px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    backdrop-filter: blur(8px);
+  }
+
+  .card h3 {
+    font-size: 22px;
+    margin: 8px 0 14px;
+    text-transform: none;
+  }
+
+  .card p,
+  .card li {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  .card ul {
+    margin-top: 10px;
+    padding-left: 18px;
+  }
+
+  .card li {
+    list-style: disc;
+    margin-bottom: 6px;
+  }
+
+  .stack {
+    margin-top: 68px;
+  }
+
+  .stack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .pill {
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  .contact {
+    margin: 72px 0 28px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(130deg, rgba(91, 166, 255, 0.15), rgba(108, 242, 212, 0.1));
+  }
+
+  .contact h3 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    text-transform: none;
+  }
+
+  .contact p {
+    color: var(--text);
+    margin: 8px 0;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f3f7ff;
+      --card: rgba(255, 255, 255, 0.9);
+      --text: #18233e;
+      --muted: #4a5d86;
+      --border: rgba(24, 35, 62, 0.12);
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 10%, #d9e8ff 0, #f3f7ff 50%);
+    }
+
+    .btn-outline {
+      color: #18233e;
+    }
+
+    .contact p {
+      color: #18233e;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 640px) {
+    .site-wrap { padding: 18px; }
+    .grid { grid-template-columns: 1fr; }
+    .hero { padding-top: 64px; }
+    .brand img { width: 58px; height: 58px; }
+    .brand strong { font-size: 16px; }
+  }
+</style>
+
+<div class="site-wrap">
+  <header class="topbar">
+    <div class="brand">
+      <img src="img/blctek-logo.svg" alt="四川步络骞科技有限公司 Logo">
+      <div>
+        <strong>四川步络骞科技有限公司</strong>
+        <p>BLCTEK · AI 定制与交付</p>
+      </div>
     </div>
+  </header>
 
-    {% endfor %}
-    
-  </div>
-  
-  {% for p in site.posts %}
+  <section class="hero">
+    <p>四川步络骞科技有限公司 · 企业级AI解决方案</p>
+    <h1>让 AI 真正落地业务，<br>从算法到系统一站式交付</h1>
+    <p>
+      我们专注于目标检测、LLM-API 集成、AI Agent 与边缘算法部署，
+      帮助制造、零售、物流、政企客户快速搭建可上线、可运维、可持续优化的智能系统。
+    </p>
+    <div class="cta">
+      <a href="#services" class="btn-solid">查看服务能力</a>
+      <a href="#contact" class="btn-outline">预约方案咨询</a>
+    </div>
+  </section>
 
-  {% if p.url != "/index.html" %}
-  <a name="{{ p.section }}"></a>
-  <div class="page {{ p.pagetype }}" style="background-color:#{{ p.bgslide }};padding-top:{{ p.extrapadding }}" data-section="nav{{ p.section }}">
-    {{ p.content | markdownify }}
-    <div class="clear"></div>  
-  </div>
-  {% endif %}
-  {% endfor %}
+  <section id="services">
+    <h2 class="section-title">核心服务</h2>
+    <p class="section-sub">围绕“感知 + 决策 + 执行”构建完整 AI 链路，覆盖模型研发、系统集成与生产部署。</p>
 
-</div>
+    <div class="grid">
+      <article class="card">
+        <h3>目标检测与视觉分析</h3>
+        <p>基于 YOLO / RT-DETR / Segment Anything 等框架，定制行业视觉模型。</p>
+        <ul>
+          <li>缺陷检测、行为识别、区域入侵告警</li>
+          <li>多摄像头实时推理与告警联动</li>
+          <li>数据闭环标注与持续迭代优化</li>
+        </ul>
+      </article>
 
-<div class="sharebutton">
- <a href="http://www.github.com/Chicago/open-data-annual-report"><img src="img/dev.png" alt="Download source" width="44" height="44" /></a>  <a href="http://report.cityofchicago.org/open-data-2013.pdf"><img src="img/download.png" alt="Download PDF" width="44" height="44" /></a>
- <br />
-  <a href="https://twitter.com/share" class="twitter-share-button" data-url="http://report.cityofchicago.org/open-data-2013" data-text="Take a look at @ChicagoCDO open data annual report:">Tweet</a>
-  <script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script>
+      <article class="card">
+        <h3>LLM-API 集成开发</h3>
+        <p>打通企业系统与大模型能力，构建私有知识与自动化业务流程。</p>
+        <ul>
+          <li>RAG 知识库问答与权限控制</li>
+          <li>ERP / CRM / OA / IM 系统对接</li>
+          <li>Prompt 工程与成本优化策略</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>AI Agent 业务自动化</h3>
+        <p>设计可执行、多步骤、可审计的智能体体系，提升组织效率。</p>
+        <ul>
+          <li>客服、销售、运营 Agent 编排</li>
+          <li>工具调用（数据库/接口/文档）</li>
+          <li>多 Agent 协同与人机闭环审批</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>边缘算法部署与运维</h3>
+        <p>支持边缘设备低延迟推理，实现“云边协同”的稳定上线。</p>
+        <ul>
+          <li>Jetson / 工控机 / NVR 端部署</li>
+          <li>模型量化、加速与远程升级</li>
+          <li>在线监控、告警与 SLA 运维体系</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="stack">
+    <h2 class="section-title">技术栈与交付方式</h2>
+    <div class="stack-list">
+      <span class="pill">PyTorch</span>
+      <span class="pill">ONNX / TensorRT</span>
+      <span class="pill">OpenCV</span>
+      <span class="pill">FastAPI</span>
+      <span class="pill">LangChain / MCP</span>
+      <span class="pill">向量数据库</span>
+      <span class="pill">Kubernetes</span>
+      <span class="pill">CI/CD MLOps</span>
+      <span class="pill">多云与私有化部署</span>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h3>开启你的 AI 定制项目</h3>
+    <p>2 周完成 PoC，8-12 周完成生产级上线，支持驻场与远程协作。</p>
+    <p>公司：四川步络骞科技有限公司｜邮箱：contact@blctek.com ｜ 电话：18482186169</p>
+  </section>
 </div>
